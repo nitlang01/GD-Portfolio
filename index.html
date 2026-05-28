@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f3c;
+    --navy-mid: #1a3260;
+    --navy-light: #243d75;
+    --baby: #a8c8f0;
+    --baby-pale: #deeaf8;
+    --baby-bright: #6aaee8;
+    --red: #d0302a;
+    --white: #f4f8fe;
+    --muted: #8aaabf;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--white); color: var(--navy); font-family: 'Outfit', sans-serif; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3.5rem;
+    background: rgba(13,31,60,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(168,200,240,.1);
+  }
+  nav .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--baby);
+  }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav a {
+    font-size: .75rem; letter-spacing: .13em;
+    text-transform: uppercase; color: rgba(168,200,240,.55);
+    text-decoration: none; transition: color .2s;
+  }
+  nav a:hover { color: var(--baby); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 9rem 3.5rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute; border-radius: 50%;
+    background: var(--navy-mid); pointer-events: none;
+  }
+  .hero-bg-circle.c1 { width: 500px; height: 500px; top: -120px; right: -100px; opacity: .45; }
+  .hero-bg-circle.c2 { width: 260px; height: 260px; bottom: 60px; right: 320px; opacity: .2; }
+  .hero-line {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+  .hero-tag {
+    font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--baby); opacity: .7;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    font-weight: 700; line-height: .95;
+    color: var(--white);
+    max-width: 820px;
+  }
+  .hero h1 em { font-style: italic; color: var(--baby); }
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1rem; line-height: 1.7;
+    color: rgba(168,200,240,.55);
+    max-width: 520px;
+  }
+  .hero-stats {
+    display: flex; gap: 3.5rem; margin-top: 3.5rem;
+    border-top: 1px solid rgba(168,200,240,.12);
+    padding-top: 2rem;
+  }
+  .stat { }
+  .stat .n {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 700; color: var(--white); line-height: 1;
+  }
+  .stat .l { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: .3rem; }
+
+  /* MARQUEE */
+  .marquee-wrap { background: var(--navy-mid); padding: 1rem 0; overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(168,200,240,.1); }
+  .marquee-inner { display: inline-block; animation: marquee 22s linear infinite; }
+  .marquee-inner span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1rem;
+    color: rgba(168,200,240,.5); margin: 0 2.5rem;
+  }
+  .marquee-inner span::before { content: '·'; font-style: normal; margin-right: 1.5rem; color: var(--red); opacity: .7; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION HEAD */
+  .section-head { padding: 5rem 3.5rem 2rem; display: flex; align-items: baseline; gap: 1.5rem; }
+  .section-head h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; color: var(--navy); }
+  .section-head .sh-line { flex: 1; height: 1px; background: var(--navy); opacity: .1; }
+  .section-head .sh-note { font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+
+  /* GRID */
+  .grid-section { padding: 0 3.5rem 6rem; }
+  .works-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.25rem; }
+  .card:nth-child(1) { grid-column: span 5; }
+  .card:nth-child(2) { grid-column: span 7; }
+  .card:nth-child(3) { grid-column: span 4; }
+  .card:nth-child(4) { grid-column: span 4; }
+  .card:nth-child(5) { grid-column: span 4; }
+  .card:nth-child(6) { grid-column: span 6; }
+  .card:nth-child(7) { grid-column: span 6; }
+  .card:nth-child(8) { grid-column: span 5; }
+  .card:nth-child(9) { grid-column: span 7; }
+
+  .card {
+    position: relative; overflow: hidden; cursor: zoom-in;
+    background: var(--baby-pale);
+    border: 1px solid transparent;
+    transition: border-color .3s;
+  }
+  .card:hover { border-color: var(--baby-bright); }
+  .card-img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
+    transition: transform .65s cubic-bezier(.25,.46,.45,.94);
+  }
+  .card:nth-child(1) .card-img,
+  .card:nth-child(3) .card-img,
+  .card:nth-child(6) .card-img { aspect-ratio: 3/4; }
+  .card:hover .card-img { transform: scale(1.04); }
+
+  .card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,31,60,.88) 0%, transparent 52%);
+    opacity: 0; transition: opacity .35s;
+    display: flex; align-items: flex-end; padding: 1.5rem;
+  }
+  .card:hover .card-overlay { opacity: 1; }
+  .card-cat { font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--baby-bright); margin-bottom: .35rem; }
+  .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--white); line-height: 1.15; }
+  .card-sub { font-size: .78rem; color: rgba(168,200,240,.6); margin-top: .2rem; }
+
+  /* RED ACCENT BAR on hover */
+  .card::after {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0; background: var(--red);
+    transition: height .3s;
+  }
+  .card:hover::after { height: 100%; }
+
+  /* ABOUT */
+  .about-section {
+    background: var(--navy);
+    padding: 5.5rem 3.5rem;
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: start;
+  }
+  .about-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; color: var(--white); line-height: 1.15;
+  }
+  .about-section h3 em { font-style: italic; color: var(--baby); }
+  .about-section p { font-size: .95rem; line-height: 1.8; color: rgba(168,200,240,.55); margin-top: 1.5rem; }
+
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1.5rem; margin-top: 0; }
+  .skill-item {
+    font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+    color: rgba(168,200,240,.45); display: flex; align-items: center; gap: .6rem;
+    padding: .6rem 0;
+    border-bottom: 1px solid rgba(168,200,240,.08);
+  }
+  .skill-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+
+  .clients-label {
+    font-size: .65rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--baby-bright); margin-bottom: 1rem; margin-top: 2.5rem;
+  }
+  .clients-list { font-size: .88rem; line-height: 1.9; color: rgba(168,200,240,.45); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(168,200,240,.1);
+    text-align: center; padding: 2rem;
+    font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+    color: rgba(168,200,240,.3);
+  }
+  footer span { color: var(--red); }
+
+  /* LIGHTBOX */
+  .lightbox {
+    display: none; position: fixed; inset: 0;
+    background: rgba(13,31,60,.97); z-index: 200;
+    align-items: center; justify-content: center; padding: 2rem;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+  .lb-close {
+    position: absolute; top: 1.8rem; right: 2.5rem;
+    color: var(--baby); font-size: 1.8rem; cursor: pointer;
+    background: none; border: none; opacity: .5; transition: opacity .2s;
+  }
+  .lb-close:hover { opacity: 1; }
+  .lb-caption {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    text-align: center; color: var(--muted); font-size: .8rem;
+    letter-spacing: .1em;
+  }
+
+  /* FADE UP */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .65s, transform .65s; }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media(max-width: 860px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { padding: 8rem 1.5rem 4rem; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    .section-head, .grid-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .works-grid { grid-template-columns: 1fr 1fr; }
+    .card:nth-child(n) { grid-column: span 1; }
+    .card:nth-child(2) { grid-column: span 2; }
+    .about-section { grid-template-columns: 1fr; padding: 3.5rem 1.5rem; gap: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Anita's Design Portfolio</div>
+  <ul>
+    <li><a href="#works">Works</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero-line"><div class="hero-dot"></div><div class="hero-tag">Graphic Designer · Nigeria</div></div>
+  <h1>Visuals that<br><em>belong</em> to the brand.</h1>
+  <p class="hero-sub">Logos, flyers, editorial graphics, and brand identities crafted for schools, churches, startups, and creative brands across Nigeria.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="n">9</div><div class="l">Featured Works</div></div>
+    <div class="stat"><div class="n">5+</div><div class="l">Clients & Orgs</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>Brand Identity</span><span>Logo Design</span><span>Flyer Design</span>
+    <span>Editorial Design</span><span>Social Media Graphics</span><span>Visual Strategy</span>
+    <span>School & Org Work</span><span>Poster Design</span>
+    <span>Brand Identity</span><span>Logo Design</span><span>Flyer Design</span>
+    <span>Editorial Design</span><span>Social Media Graphics</span><span>Visual Strategy</span>
+    <span>School & Org Work</span><span>Poster Design</span>
+  </div>
+</div>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="section-head fade-up">
+    <h2>Selected Works</h2>
+    <div class="sh-line"></div>
+    <div class="sh-note">2023 – 2026</div>
+  </div>
+  <div class="grid-section">
+    <div class="works-grid">
+
+      <div class="card fade-up" onclick="openLb('Campus cicle logo.png','Logo Design — Campus Circle','Community brand identity')">
+        <img class="card-img" src="Campus cicle logo.png" alt="Campus Circle Logo">
+        <div class="card-overlay">
+          <div><div class="card-cat">Logo Design</div><div class="card-title">Campus Circle</div><div class="card-sub">Community brand identity</div></div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="openLb('elife logo.png','Logo Design — E-Life Production','Drama & media team identity')">
+        <img class="card-img" src="elife logo.png" alt="E-Life Production Logo">
+        <div class="card-overlay">
+          <div><div class="card-cat">Logo Design</div><div class="card-title">E-Life Production</div><div class="card-sub">Drama & media team identity</div></div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="openLb('HNM.jpg','Social Media Flyer — CLCC','Church new month post')">
+        <img class="card-img" src="HNM.jpg" alt="CLCC April Flyer">
+        <div class="card-overlay">
+          <div><div class="card-cat">Social Media Flyer</div><div class="card-title">CLCC — Welcome to April</div><div class="card-sub">Church new month post</div></div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="openLb('LIFESTYLE PRO SHOT.jpg','Promotional Flyer — Lifestyle Pro Shot','Photography & videography brand')">
+        <img class="card-img" src="LIFESTYLE PRO SHOT.jpg" alt="Lifestyle Pro Shot">
+        <div class="card-overlay">
+          <div><div class="card-cat">Promotional Flyer</div><div class="card-title">Lifestyle Pro Shot</div><div class="card-sub">Photography & videography brand</div></div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="openLb('March 1.jpg','Social Media Flyer — VisionLink VISA','Immigration agency new month post')">
+        <img class="card-img" src="March 1.jpg" alt="VISA March Flyer 1">
+        <div class="card-overlay">
+          <div><div class="card-cat">Social Media Flyer</div><div class="card-title">VisionLink — March I</div><div class="card-sub">Immigration agency post</div></div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="openLb('March 2.jpg','Social Media Flyer — VisionLink VISA','Services call-to-action design')">
+        <img class="card-img" src="March 2.jpg" alt="VISA March Flyer 2">
+        <div class="card-overlay">
+          <div><div class="card-cat">Social Media Flyer</div><div class="card-title">VisionLink — March II</div><div class="card-sub">Services call-to-action design</div></div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="openLb('New partner 1.jpg','Announcement Flyer — DigiTech Force Academy','New partner unveiling')">
+        <img class="card-img" src="New partner 1.jpg" alt="Digitech Force Partner">
+        <div class="card-overlay">
+          <div><div class="card-cat">Announcement Flyer</div><div class="card-title">DigiTech Force Academy</div><div class="card-sub">New partner unveiling</div></div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="openLb('post 3.jpg','Editorial Design — Upscale','Article cover, co-founded company')">
+        <img class="card-img" src="post 3.jpg" alt="Upscale Article Cover">
+        <div class="card-overlay">
+          <div><div class="card-cat">Editorial Design</div><div class="card-title">Upscale — Small Business</div><div class="card-sub">Article cover · co-founded company</div></div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="openLb('reflect.jpg','Brand Poster — CrysmDigitech','Brand reflection campaign')">
+        <img class="card-img" src="reflect.jpg" alt="CrysmDigitech Brand Poster">
+        <div class="card-overlay">
+          <div><div class="card-cat">Brand Poster</div><div class="card-title">CrysmDigitech</div><div class="card-sub">Brand reflection campaign</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="fade-up">
+    <h3>Design for<br>schools, brands,<br>and <em>communities.</em></h3>
+    <p>I work with organisations of all sizes from university communities and churches to immigration agencies, tech academies, and startups. Every design is built around what the audience actually needs to feel and do.</p>
+    <p style="margin-top:1rem;">Open to new opportunities freelance, academic institutions, agencies, and full-time roles.</p>
+    <div class="clients-label">Organisations worked with</div>
+    <div class="clients-list">
+      Campus Circle &nbsp;·&nbsp; E-Life Production &nbsp;·&nbsp; CLCC<br>
+      Lifestyle Pro Shot &nbsp;·&nbsp; VisionLink VISA &nbsp;·&nbsp; DigiTech Force Academy<br>
+      Upscale &nbsp;·&nbsp; CrysmDigitech
+    </div>
+  </div>
+  <div class="fade-up">
+    <div class="skills-grid">
+      <div class="skill-item"><div class="skill-dot"></div>Brand Identity</div>
+      <div class="skill-item"><div class="skill-dot"></div>Logo Design</div>
+      <div class="skill-item"><div class="skill-dot"></div>Social Media Graphics</div>
+      <div class="skill-item"><div class="skill-dot"></div>Promotional Flyers</div>
+      <div class="skill-item"><div class="skill-dot"></div>Editorial Design</div>
+      <div class="skill-item"><div class="skill-dot"></div>Typography</div>
+      <div class="skill-item"><div class="skill-dot"></div>Poster Design</div>
+      <div class="skill-item"><div class="skill-dot"></div>Visual Strategy</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Graphic Design Portfolio <span>·</span> Nigeria</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lb">
+  <button class="lb-close" onclick="closeLb()">✕</button>
+  <img id="lb-img" src="" alt="">
+  <div class="lb-caption" id="lb-cap"></div>
+</div>
+
+<script>
+  function openLb(src, title, sub) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = title + (sub ? ' — ' + sub : '');
+    document.getElementById('lb').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb() {
+    document.getElementById('lb').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lb').addEventListener('click', function(e) {
+    if (e.target === this) closeLb();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: .1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
